@@ -1,0 +1,4 @@
+com\hobbyclass\backend\controller\AuthControllerTest.class
+com\hobbyclass\backend\controller\AdminControllerTest.class
+com\hobbyclass\backend\controller\MentorControllerTest.class
+com\hobbyclass\backend\controller\UserControllerTest.class
