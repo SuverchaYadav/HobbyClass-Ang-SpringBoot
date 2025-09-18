@@ -1,5 +1,7 @@
 package com.hobbyclass.backend.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -13,10 +15,12 @@ public class Registration {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     
+    //@JsonIgnore
     @ManyToOne
     @JoinColumn(name = "userid", referencedColumnName = "id")
     private User user;
     
+    @JsonIgnore
     @ManyToOne
     @JoinColumn(name = "classid", referencedColumnName = "id")
     private ClassEntity classEntity;
