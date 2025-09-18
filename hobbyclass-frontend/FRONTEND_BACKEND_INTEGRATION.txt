@@ -1,0 +1,56 @@
+# Frontend-Backend Integration Guide for Hobby Class Angular Project
+
+This project is a frontend-only Angular application. To integrate it with a backend, follow these guidelines:
+
+## 1. API Endpoints
+- The frontend expects RESTful API endpoints for authentication, class/course data, mentor data, booking, reviews, and static assets.
+- See `API_ENDPOINTS.md` for a detailed list of recommended endpoints, request/response formats, and usage.
+
+## 2. Routing and Navigation
+- The Angular app uses the following main routes:
+  - `/` (Home)
+  - `/explore`
+  - `/mentor-details`
+  - `/login`
+- Each route corresponds to a page/component that may require backend data (e.g., class lists, mentor details).
+
+## 3. Data Requirements by Page
+- **Home Page:**
+  - Needs lists of classes/courses (with images, names, enrolled counts, etc.).
+  - Needs hero images (served from `/assets`).
+- **Mentor Details Page:**
+  - Needs mentor profile data (name, role, bio, stats, image, classes taught).
+  - Needs booking functionality (API to book a session).
+- **Login Page:**
+  - Needs authentication endpoints for login/register.
+- **Experience Live Classes (Shared Component):**
+  - Needs class/course data (name, image, enrolled count, etc.).
+
+## 4. Static Assets
+- Images are referenced from the `src/assets` folder in the frontend code.
+- Backend should serve these images at `/assets/<filename>` (e.g., `/assets/hero1.jpg`).
+- Ensure CORS and static file serving are enabled for the assets directory.
+
+## 5. Integration Steps
+1. Implement the backend API endpoints as described in `API_ENDPOINTS.md`.
+2. Serve static assets at `/assets` so that image URLs in the frontend work without modification.
+3. Update the frontend to use the backend's base URL for API calls (if not the same origin). This may require setting up a proxy or updating environment files in Angular.
+4. Ensure all API responses match the expected structure (see `API_ENDPOINTS.md`).
+5. Test all user flows: login, registration, class/mentor listing, booking, and reviews.
+
+## 6. Environment Configuration
+- Update `src/environments/environment.ts` to set the backend API base URL if needed.
+- For local development, you may use Angular's proxy configuration to forward `/api` requests to your backend server.
+
+## 7. Example Asset Reference
+- In CSS: `background-image: url('/assets/hero1.jpg');`
+- In HTML: `<img src="/assets/hero1.jpg" />`
+
+## 8. Technologies Used
+- Angular 18
+- SCSS for styling
+- No direct backend code included in this project
+
+---
+
+For any backend implementation, ensure CORS is enabled and all endpoints are secured as needed. Use the provided `API_ENDPOINTS.md` as the contract between frontend and backend.

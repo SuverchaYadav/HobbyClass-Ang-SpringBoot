@@ -1,0 +1,40 @@
+UI Best Practices for Hobby Class Application
+1. Authentication & Authorization
+Login Form
+Fields: Email, Password.
+Validation: Ensure both fields are required. Show clear error messages for invalid credentials.
+UX: Provide a "Forgot Password?" link.
+Role Awareness: After login, redirect users based on their role (USER, MENTOR, ADMIN).
+Register Form
+Fields: Name, Email, Password, Role (dropdown: USER or MENTOR).
+Validation: All fields required. Email must be unique and valid. Password should meet minimum security requirements.
+UX: Show success or error messages after registration. Optionally, auto-login after successful registration.
+2. Class Visibility
+Before Login:
+Show a landing page with general information about the platform.
+Optionally, display a limited preview of available classes (without enrollment or detailed info).
+After Login:
+USER: Show all available classes. Allow enrollment and viewing of class details.
+MENTOR: Show classes created by the mentor and allow creation/editing of their own classes.
+ADMIN: Show all classes with management options (edit, delete, assign mentors, etc.).
+3. Mentor Visibility
+Before Login:
+Optionally, display a list of featured mentors with limited profiles.
+After Login:
+USER: Show a searchable/browsable list of all mentors. Allow viewing of mentor profiles and their classes.
+MENTOR: Show only their own profile with options to edit details and view their classes/experiences.
+ADMIN: Show all mentors with management options.
+4. Navigation & Access Control
+Dynamic Navigation: Adjust navigation menu based on user role.
+Not logged in: Show "Login", "Register", "Browse Classes", "Browse Mentors".
+USER: Show "My Classes", "All Classes", "Mentors", "Profile", "Logout".
+MENTOR: Show "My Classes", "Create Class", "My Profile", "Logout".
+ADMIN: Show "Dashboard", "Manage Users", "Manage Classes", "Manage Mentors", "Logout".
+Route Protection:
+Protect routes based on authentication and role.
+Redirect unauthorized access attempts to login or an error page.
+5. General UI/UX
+Feedback: Always provide feedback for actions (success, error, loading).
+Consistency: Use consistent styling and terminology for roles and actions.
+Accessibility: Ensure forms and navigation are accessible (labels, tab order, ARIA attributes).
+Responsiveness: UI should be mobile-friendly
